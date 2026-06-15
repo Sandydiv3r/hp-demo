@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0A0F1E;
+  --foreground: #E8EDF5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: #0A0F1E;
+  color: #E8EDF5;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0A0F1E; }
+::-webkit-scrollbar-thumb { background: #1E2A4A; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #0096D6; }
+
+.gradient-text {
+  background: linear-gradient(135deg, #0096D6, #00C8FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-hover { transition: all 0.3s ease; }
+.card-hover:hover {
+  border-color: #0096D6 !important;
+  box-shadow: 0 0 30px rgba(0, 150, 214, 0.15);
+  transform: translateY(-2px);
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer-bg {
+  background: linear-gradient(90deg, #0F1629 25%, #141C35 50%, #0F1629 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
