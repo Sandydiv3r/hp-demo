@@ -1,0 +1,3 @@
+name,sku,part_number,series,category,generation_tier,release_year,lifecycle_status,is_ai_pc,description
+HP OmniBook Ultra 14 (2026),OB-ULTRA-14-2026,9X9F5UA,OmniBook Ultra,Laptop,Ultra,2026,Active,1,Example product — delete this row and add your own
+HP EliteBook 840 G13 (2026),EB-840-G13,9X1L1UC,EliteBook 8,Laptop,8,2026,Active,1,Commercial 14-inch laptop with Intel Core Ultra 7
