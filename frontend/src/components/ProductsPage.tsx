@@ -10,7 +10,103 @@ import type { Product } from '@/types';
 
 const CATEGORIES = ['Laptop', '2-in-1', 'Desktop', 'All-in-One', 'Gaming', 'Gaming Desktop', 'Mobile Workstation', 'Monitor', 'Chromebook'];
 const LIFECYCLES = ['Active', 'End of Sale', 'End of Support', 'Discontinued'];
-const SERIES = ['OmniBook Ultra', 'OmniBook X', 'OmniBook 7', 'OmniBook 5', 'OmniBook 3', 'EliteBook Ultra', 'EliteBook X', 'EliteBook 8', 'EliteBook 6', 'ProBook 4', 'ProBook 2', 'Omen', 'ZBook'];
+const SERIES = ['OmniBook Ultra', 'OmniBook X', 'OmniBook 7', 'OmniBook 5', 'OmniBook 3', 'EliteBook Ultra', 'EliteBook X', 'EliteBook 8', 'EliteBook 6', 'ProBook 4', 'Omen', 'ZBook'];
+
+function HeroSection({ onSearch }: { onSearch: (q: string) => void }) {
+  return (
+    <div className="relative overflow-hidden min-h-[320px] flex items-center">
+      {/* Animated background */}
+      <div className="absolute inset-0 grid-bg opacity-60" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#060B18] via-transparent to-[#060B18]" />
+
+      {/* Radial glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#0096D6]/8 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-[400px] h-[300px] bg-[#00C8FF]/5 rounded-full blur-[100px] pointer-events-none" />
+
+      {/* Floating orbs */}
+      <motion.div
+        animate={{ y: [0, -20, 0], opacity: [0.3, 0.6, 0.3] }}
+        transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute top-12 right-1/4 w-3 h-3 rounded-full bg-[#0096D6] blur-sm"
+      />
+      <motion.div
+        animate={{ y: [0, 15, 0], opacity: [0.2, 0.5, 0.2] }}
+        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
+        className="absolute bottom-12 left-1/3 w-2 h-2 rounded-full bg-[#00C8FF]"
+      />
+      <motion.div
+        animate={{ y: [0, -12, 0], x: [0, 8, 0] }}
+        transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+        className="absolute top-1/3 right-12 w-1.5 h-1.5 rounded-full bg-[#00C8FF] blur-sm"
+      />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 w-full">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {/* Badge */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.1, duration: 0.4 }}
+            className="inline-flex items-center gap-2 hp-badge rounded-full px-3 py-1.5 mb-5"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0096D6] status-pulse" />
+            <TrendingUp size={12} className="text-[#0096D6]" />
+            <span className="text-xs font-semibold text-[#0096D6] tracking-widest uppercase">HP Product Universe</span>
+          </motion.div>
+
+          {/* Headline */}
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.6 }}
+            className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight mb-3"
+          >
+            <span className="text-[#E8EDF5]">Explore Every </span>
+            <span className="gradient-text">HP Product</span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.5 }}
+            className="text-[#5A6B8A] text-base max-w-xl mb-8 leading-relaxed"
+          >
+            Lifecycle status, specs, firmware history & generation family trees.
+            <span className="text-[#0096D6]"> 124 products</span> across the full HP ecosystem.
+          </motion.p>
+
+          {/* Search */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+          >
+            <SearchBar onSearch={onSearch} />
+          </motion.div>
+
+          {/* Quick filters */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.6 }}
+            className="flex flex-wrap gap-2 mt-5"
+          >
+            {['OmniBook', 'EliteBook', 'Omen', 'ZBook', 'AI PC'].map(tag => (
+              <button key={tag} onClick={() => onSearch(tag)}
+                className="text-xs px-3 py-1.5 rounded-full bg-[#0D1526] border border-[#1A2744] text-[#4A5B7A] hover:border-[#0096D6]/50 hover:text-[#0096D6] transition-all">
+                {tag}
+              </button>
+            ))}
+          </motion.div>
+        </motion.div>
+      </div>
+    </div>
+  );
+}
 
 export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -49,66 +145,57 @@ export default function ProductsPage() {
   useEffect(() => { setOffset(0); }, [query, category, lifecycle, series, aiOnly]);
   useEffect(() => { load(); }, [load]);
 
-  const activeFilters = [category, lifecycle, series, aiOnly ? 'AI PC' : ''].filter(Boolean);
+  const activeFilters = [category, lifecycle, series, aiOnly ? 'AI PC only' : ''].filter(Boolean);
 
   return (
-    <div className="min-h-screen">
-      {/* Hero */}
-      <div className="relative overflow-hidden bg-gradient-to-b from-[#0A0F1E] to-[#0A0F1E] border-b border-[#1E2A4A]">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(0,150,214,0.08)_0%,transparent_60%)]" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <div className="flex items-center gap-2 mb-3">
-              <TrendingUp size={14} className="text-[#0096D6]" />
-              <span className="text-xs text-[#0096D6] font-medium uppercase tracking-widest">HP Product Universe</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-bold text-[#E8EDF5] mb-2">
-              Explore <span className="gradient-text">Every HP Product</span>
-            </h1>
-            <p className="text-[#4A5B7A] text-sm mb-6 max-w-lg">
-              Lifecycle status, specs, firmware, and generation family trees — all in one place.
-            </p>
-            <SearchBar onSearch={setQuery} />
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Stats bar */}
+    <div className="min-h-screen bg-[#060B18]">
+      <HeroSection onSearch={setQuery} />
       <StatsBar />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Filter toolbar */}
-        <div className="flex items-center gap-3 mb-6 flex-wrap">
-          <button
+        <div className="flex items-center gap-2 mb-5 flex-wrap">
+          <motion.button
+            whileTap={{ scale: 0.95 }}
             onClick={() => setShowFilters(!showFilters)}
-            className={`flex items-center gap-2 px-3 py-2 rounded-lg border text-sm transition-all ${showFilters ? 'border-[#0096D6] text-[#0096D6] bg-[#0096D6]/10' : 'border-[#1E2A4A] text-[#8899BB] hover:border-[#0096D6]/50'}`}
+            className={`flex items-center gap-2 px-3.5 py-2 rounded-xl border text-sm font-medium transition-all ${showFilters ? 'border-[#0096D6] text-[#0096D6] bg-[#0096D6]/8' : 'border-[#1A2744] text-[#4A5B7A] hover:border-[#0096D6]/40 hover:text-[#E8EDF5]'}`}
           >
             <Filter size={14} />
             Filters
-            {activeFilters.length > 0 && <span className="bg-[#0096D6] text-white rounded-full w-4 h-4 flex items-center justify-center text-xs">{activeFilters.length}</span>}
-          </button>
+            {activeFilters.length > 0 && (
+              <span className="bg-[#0096D6] text-white rounded-full w-4 h-4 flex items-center justify-center text-[10px] font-bold">{activeFilters.length}</span>
+            )}
+          </motion.button>
 
-          <button
+          <motion.button
+            whileTap={{ scale: 0.95 }}
             onClick={() => setAiOnly(!aiOnly)}
-            className={`flex items-center gap-1.5 px-3 py-2 rounded-lg border text-sm transition-all ${aiOnly ? 'border-[#00C8FF]/50 text-[#00C8FF] bg-[#00C8FF]/10' : 'border-[#1E2A4A] text-[#8899BB] hover:border-[#00C8FF]/30'}`}
+            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-sm font-medium transition-all ${aiOnly ? 'border-[#00C8FF]/60 text-[#00C8FF] bg-[#00C8FF]/8' : 'border-[#1A2744] text-[#4A5B7A] hover:border-[#00C8FF]/30'}`}
           >
             <Zap size={13} />
-            AI PC only
-          </button>
+            AI PC
+          </motion.button>
 
-          {activeFilters.map(f => (
-            <button key={f} onClick={() => {
-              if (f === category) setCategory('');
-              else if (f === lifecycle) setLifecycle('');
-              else if (f === series) setSeries('');
-              else if (f === 'AI PC') setAiOnly(false);
-            }} className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#0096D6]/10 text-[#0096D6] border border-[#0096D6]/30 text-xs hover:bg-[#0096D6]/20">
-              {f} <X size={11} />
-            </button>
-          ))}
+          <AnimatePresence>
+            {activeFilters.map(f => (
+              <motion.button
+                key={f}
+                initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}
+                onClick={() => {
+                  if (f === category) setCategory('');
+                  else if (f === lifecycle) setLifecycle('');
+                  else if (f === series) setSeries('');
+                  else if (f === 'AI PC only') setAiOnly(false);
+                }}
+                className="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#0096D6]/10 text-[#0096D6] border border-[#0096D6]/25 text-xs hover:bg-[#0096D6]/20 transition-all"
+              >
+                {f} <X size={10} />
+              </motion.button>
+            ))}
+          </AnimatePresence>
 
-          <div className="ml-auto text-xs text-[#4A5B7A]">
-            {total.toLocaleString()} products
+          <div className="ml-auto flex items-center gap-2">
+            {!loading && <span className="text-xs text-[#2A3B5A]">{total.toLocaleString()} results</span>}
           </div>
         </div>
 
@@ -117,42 +204,26 @@ export default function ProductsPage() {
           {showFilters && (
             <motion.div
               initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}
-              className="mb-6 bg-[#0F1629] border border-[#1E2A4A] rounded-xl p-5 overflow-hidden"
+              className="mb-6 glass-card rounded-2xl p-5 overflow-hidden"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div>
-                  <label className="text-xs text-[#4A5B7A] uppercase tracking-wider mb-2 block">Category</label>
-                  <div className="flex flex-wrap gap-1.5">
-                    {CATEGORIES.map(c => (
-                      <button key={c} onClick={() => setCategory(category === c ? '' : c)}
-                        className={`px-2.5 py-1 rounded-lg text-xs border transition-all ${category === c ? 'border-[#0096D6] text-[#0096D6] bg-[#0096D6]/10' : 'border-[#1E2A4A] text-[#8899BB] hover:border-[#0096D6]/40'}`}>
-                        {c}
-                      </button>
-                    ))}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                {[
+                  { label: 'Category', items: CATEGORIES, value: category, set: setCategory },
+                  { label: 'Lifecycle', items: LIFECYCLES, value: lifecycle, set: setLifecycle },
+                  { label: 'Series', items: SERIES, value: series, set: setSeries },
+                ].map(({ label, items, value, set }) => (
+                  <div key={label}>
+                    <p className="text-[10px] font-bold text-[#3A4B6A] uppercase tracking-widest mb-2.5">{label}</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {items.map(item => (
+                        <button key={item} onClick={() => set(value === item ? '' : item)}
+                          className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-all ${value === item ? 'border-[#0096D6] text-[#0096D6] bg-[#0096D6]/8' : 'border-[#1A2744] text-[#4A5B7A] hover:border-[#0096D6]/40'}`}>
+                          {item}
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                </div>
-                <div>
-                  <label className="text-xs text-[#4A5B7A] uppercase tracking-wider mb-2 block">Lifecycle</label>
-                  <div className="flex flex-wrap gap-1.5">
-                    {LIFECYCLES.map(l => (
-                      <button key={l} onClick={() => setLifecycle(lifecycle === l ? '' : l)}
-                        className={`px-2.5 py-1 rounded-lg text-xs border transition-all ${lifecycle === l ? 'border-[#0096D6] text-[#0096D6] bg-[#0096D6]/10' : 'border-[#1E2A4A] text-[#8899BB] hover:border-[#0096D6]/40'}`}>
-                        {l}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <div>
-                  <label className="text-xs text-[#4A5B7A] uppercase tracking-wider mb-2 block">Series</label>
-                  <div className="flex flex-wrap gap-1.5">
-                    {SERIES.map(s => (
-                      <button key={s} onClick={() => setSeries(series === s ? '' : s)}
-                        className={`px-2.5 py-1 rounded-lg text-xs border transition-all ${series === s ? 'border-[#0096D6] text-[#0096D6] bg-[#0096D6]/10' : 'border-[#1E2A4A] text-[#8899BB] hover:border-[#0096D6]/40'}`}>
-                        {s}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+                ))}
               </div>
             </motion.div>
           )}
@@ -162,30 +233,42 @@ export default function ProductsPage() {
         {loading && products.length === 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {Array.from({ length: 12 }).map((_, i) => (
-              <div key={i} className="bg-[#0F1629] border border-[#1E2A4A] rounded-xl p-5 h-48 shimmer-bg" />
+              <motion.div
+                key={i}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: i * 0.03 }}
+                className="h-52 rounded-xl shimmer-bg"
+              />
             ))}
           </div>
         ) : products.length === 0 ? (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center py-20 text-[#4A5B7A]">
-            <div className="text-4xl mb-4">🔍</div>
-            <p className="text-lg font-medium text-[#8899BB]">No products found</p>
-            <p className="text-sm mt-1">Try adjusting your filters or search query</p>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col items-center justify-center py-24 text-center">
+            <motion.div animate={{ rotate: [0, 10, -10, 0] }} transition={{ duration: 1, repeat: Infinity, repeatDelay: 2 }} className="text-5xl mb-4">🔍</motion.div>
+            <p className="text-lg font-semibold text-[#8899BB]">No products found</p>
+            <p className="text-sm text-[#3A4B6A] mt-1">Try different search terms or filters</p>
           </motion.div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <motion.div
+            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+            initial="hidden"
+            animate="visible"
+            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.04 } } }}
+          >
             {products.map((p, i) => <ProductCard key={p.id} product={p} index={i % 24} />)}
-          </div>
+          </motion.div>
         )}
 
         {/* Load more */}
         {products.length < total && !loading && (
-          <div className="flex justify-center mt-10">
+          <div className="flex justify-center mt-12">
             <motion.button
-              whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
+              whileHover={{ scale: 1.02, boxShadow: '0 0 30px rgba(0, 150, 214, 0.2)' }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => setOffset(products.length)}
-              className="px-8 py-3 bg-[#0096D6]/10 border border-[#0096D6]/30 text-[#0096D6] rounded-xl text-sm font-medium hover:bg-[#0096D6]/20 transition-all"
+              className="px-8 py-3 rounded-xl border border-[#0096D6]/30 text-[#0096D6] text-sm font-medium bg-[#0096D6]/5 hover:bg-[#0096D6]/10 transition-all"
             >
-              Load more ({total - products.length} remaining)
+              Load more <span className="text-[#3A5070]">({total - products.length} remaining)</span>
             </motion.button>
           </div>
         )}
