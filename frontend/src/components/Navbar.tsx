@@ -19,7 +19,7 @@ export default function Navbar() {
 
   return (
     <nav
-      className="sticky top-0 z-50 border-b border-[#1A2744]/60"
+      className="sticky top-0 z-50 border-b border-[#1E2F50]/60"
       style={{ background: 'rgba(6, 11, 24, 0.92)', backdropFilter: 'blur(24px)', WebkitBackdropFilter: 'blur(24px)' }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -73,7 +73,7 @@ export default function Navbar() {
 
           {/* Right side */}
           <div className="flex items-center gap-2">
-            <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#1A2744] bg-[#0D1526]">
+            <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#1E2F50] bg-[#0D1526]">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 status-pulse" />
               <span className="text-[10px] text-[#2A3B5A] font-medium">LIVE</span>
             </div>
@@ -82,7 +82,7 @@ export default function Navbar() {
             <motion.button
               whileTap={{ scale: 0.9 }}
               aria-label="Toggle menu"
-              className="md:hidden w-9 h-9 rounded-xl border border-[#1A2744] flex items-center justify-center text-[#4A5B7A] bg-[#0D1526]"
+              className="md:hidden w-9 h-9 rounded-xl border border-[#1E2F50] flex items-center justify-center text-[#4A5B7A] bg-[#0D1526]"
               onClick={() => setOpen(o => !o)}
             >
               <AnimatePresence mode="wait" initial={false}>
@@ -109,7 +109,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: 'easeInOut' }}
-            className="md:hidden border-t border-[#1A2744]/60 overflow-hidden"
+            className="md:hidden border-t border-[#1E2F50]/60 overflow-hidden"
             style={{ background: 'rgba(6, 11, 24, 0.98)', backdropFilter: 'blur(24px)' }}
           >
             <div className="px-4 py-4 space-y-1 pb-6">
@@ -126,7 +126,7 @@ export default function Navbar() {
                       <div className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all ${
                         active
                           ? 'text-[#0096D6] bg-[#0096D6]/8 border border-[#0096D6]/25'
-                          : 'text-[#4A5B7A] hover:text-[#C8D5E8] border border-transparent hover:border-[#1A2744]'
+                          : 'text-[#4A5B7A] hover:text-[#C8D5E8] border border-transparent hover:border-[#1E2F50]'
                       }`}>
                         <Icon size={16} />
                         {label}

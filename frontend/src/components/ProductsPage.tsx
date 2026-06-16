@@ -16,28 +16,34 @@ function HeroSection({ onSearch }: { onSearch: (q: string) => void }) {
   return (
     <div className="relative overflow-hidden min-h-[320px] flex items-center">
       {/* Animated background */}
-      <div className="absolute inset-0 grid-bg opacity-60" />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#060B18] via-transparent to-[#060B18]" />
+      <div className="absolute inset-0 grid-bg" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#080E1C] via-transparent to-[#080E1C]" />
 
       {/* Radial glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#0096D6]/8 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-[400px] h-[300px] bg-[#00C8FF]/5 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-[#0096D6]/14 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-[500px] h-[350px] bg-[#00C8FF]/8 rounded-full blur-[90px] pointer-events-none" />
+      <div className="absolute top-1/2 left-0 w-[300px] h-[400px] bg-[#0096D6]/5 rounded-full blur-[120px] pointer-events-none" />
 
       {/* Floating orbs */}
       <motion.div
-        animate={{ y: [0, -20, 0], opacity: [0.3, 0.6, 0.3] }}
+        animate={{ y: [0, -20, 0], opacity: [0.5, 0.9, 0.5] }}
         transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-12 right-1/4 w-3 h-3 rounded-full bg-[#0096D6] blur-sm"
+        className="absolute top-12 right-1/4 w-4 h-4 rounded-full bg-[#0096D6] blur-md"
       />
       <motion.div
-        animate={{ y: [0, 15, 0], opacity: [0.2, 0.5, 0.2] }}
+        animate={{ y: [0, 15, 0], opacity: [0.4, 0.7, 0.4] }}
         transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-        className="absolute bottom-12 left-1/3 w-2 h-2 rounded-full bg-[#00C8FF]"
+        className="absolute bottom-12 left-1/3 w-3 h-3 rounded-full bg-[#00C8FF] blur-sm"
       />
       <motion.div
         animate={{ y: [0, -12, 0], x: [0, 8, 0] }}
         transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-        className="absolute top-1/3 right-12 w-1.5 h-1.5 rounded-full bg-[#00C8FF] blur-sm"
+        className="absolute top-1/3 right-12 w-2 h-2 rounded-full bg-[#00C8FF] blur-sm"
+      />
+      <motion.div
+        animate={{ y: [0, 10, 0], opacity: [0.3, 0.6, 0.3] }}
+        transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut', delay: 3 }}
+        className="absolute bottom-8 right-1/3 w-2.5 h-2.5 rounded-full bg-[#7C3AED] blur-sm"
       />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 w-full">
@@ -73,10 +79,10 @@ function HeroSection({ onSearch }: { onSearch: (q: string) => void }) {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.5 }}
-            className="text-[#5A6B8A] text-base max-w-xl mb-8 leading-relaxed"
+            className="text-[#7090B0] text-base max-w-xl mb-8 leading-relaxed"
           >
             Lifecycle status, specs, firmware history & generation family trees.
-            <span className="text-[#0096D6]"> 124 products</span> across the full HP ecosystem.
+            <span className="text-[#0096D6] font-semibold"> 109 products</span> across the full HP ecosystem.
           </motion.p>
 
           {/* Search */}
@@ -97,7 +103,7 @@ function HeroSection({ onSearch }: { onSearch: (q: string) => void }) {
           >
             {['OmniBook', 'EliteBook', 'Omen', 'ZBook', 'AI PC'].map(tag => (
               <button key={tag} onClick={() => onSearch(tag)}
-                className="text-xs px-3 py-1.5 rounded-full bg-[#0D1526] border border-[#1A2744] text-[#4A5B7A] hover:border-[#0096D6]/50 hover:text-[#0096D6] transition-all">
+                className="text-xs px-3.5 py-1.5 rounded-full bg-[#0F1A2E] border border-[#1E2F50] text-[#6080A0] hover:border-[#0096D6]/60 hover:text-[#0096D6] hover:bg-[#0096D6]/8 transition-all font-medium">
                 {tag}
               </button>
             ))}
@@ -148,7 +154,7 @@ export default function ProductsPage() {
   const activeFilters = [category, lifecycle, series, aiOnly ? 'AI PC only' : ''].filter(Boolean);
 
   return (
-    <div className="min-h-screen bg-[#060B18]">
+    <div className="min-h-screen bg-[#080E1C]">
       <HeroSection onSearch={setQuery} />
       <StatsBar />
 
@@ -158,7 +164,7 @@ export default function ProductsPage() {
           <motion.button
             whileTap={{ scale: 0.95 }}
             onClick={() => setShowFilters(!showFilters)}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-xl border text-sm font-medium transition-all ${showFilters ? 'border-[#0096D6] text-[#0096D6] bg-[#0096D6]/8' : 'border-[#1A2744] text-[#4A5B7A] hover:border-[#0096D6]/40 hover:text-[#E8EDF5]'}`}
+            className={`flex items-center gap-2 px-3.5 py-2 rounded-xl border text-sm font-medium transition-all ${showFilters ? 'border-[#0096D6] text-[#0096D6] bg-[#0096D6]/8' : 'border-[#1E2F50] text-[#6080A0] hover:border-[#0096D6]/40 hover:text-[#E8EDF5]'}`}
           >
             <Filter size={14} />
             Filters
@@ -170,7 +176,7 @@ export default function ProductsPage() {
           <motion.button
             whileTap={{ scale: 0.95 }}
             onClick={() => setAiOnly(!aiOnly)}
-            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-sm font-medium transition-all ${aiOnly ? 'border-[#00C8FF]/60 text-[#00C8FF] bg-[#00C8FF]/8' : 'border-[#1A2744] text-[#4A5B7A] hover:border-[#00C8FF]/30'}`}
+            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-sm font-medium transition-all ${aiOnly ? 'border-[#00C8FF]/60 text-[#00C8FF] bg-[#00C8FF]/8' : 'border-[#1E2F50] text-[#6080A0] hover:border-[#00C8FF]/30'}`}
           >
             <Zap size={13} />
             AI PC
@@ -195,7 +201,7 @@ export default function ProductsPage() {
           </AnimatePresence>
 
           <div className="ml-auto flex items-center gap-2">
-            {!loading && <span className="text-xs text-[#2A3B5A]">{total.toLocaleString()} results</span>}
+            {!loading && <span className="text-xs text-[#5A7898]">{total.toLocaleString()} results</span>}
           </div>
         </div>
 
@@ -213,11 +219,11 @@ export default function ProductsPage() {
                   { label: 'Series', items: SERIES, value: series, set: setSeries },
                 ].map(({ label, items, value, set }) => (
                   <div key={label}>
-                    <p className="text-[10px] font-bold text-[#3A4B6A] uppercase tracking-widest mb-2.5">{label}</p>
+                    <p className="text-[10px] font-bold text-[#6080A0] uppercase tracking-widest mb-2.5">{label}</p>
                     <div className="flex flex-wrap gap-1.5">
                       {items.map(item => (
                         <button key={item} onClick={() => set(value === item ? '' : item)}
-                          className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-all ${value === item ? 'border-[#0096D6] text-[#0096D6] bg-[#0096D6]/8' : 'border-[#1A2744] text-[#4A5B7A] hover:border-[#0096D6]/40'}`}>
+                          className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-all ${value === item ? 'border-[#0096D6] text-[#0096D6] bg-[#0096D6]/8' : 'border-[#1E2F50] text-[#6080A0] hover:border-[#0096D6]/40'}`}>
                           {item}
                         </button>
                       ))}
@@ -246,7 +252,7 @@ export default function ProductsPage() {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col items-center justify-center py-24 text-center">
             <motion.div animate={{ rotate: [0, 10, -10, 0] }} transition={{ duration: 1, repeat: Infinity, repeatDelay: 2 }} className="text-5xl mb-4">🔍</motion.div>
             <p className="text-lg font-semibold text-[#8899BB]">No products found</p>
-            <p className="text-sm text-[#3A4B6A] mt-1">Try different search terms or filters</p>
+            <p className="text-sm text-[#6080A0] mt-1">Try different search terms or filters</p>
           </motion.div>
         ) : (
           <motion.div

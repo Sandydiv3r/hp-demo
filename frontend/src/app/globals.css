@@ -5,19 +5,22 @@
 @tailwind utilities;
 
 :root {
-  --background: #060B18;
+  --background: #080E1C;
   --foreground: #E8EDF5;
   --hp-blue: #0096D6;
   --hp-cyan: #00C8FF;
-  --surface: #0D1526;
-  --surface-2: #121E38;
-  --border: #1A2744;
+  --surface: #0F1A2E;
+  --surface-2: #142038;
+  --border: #1E2F50;
+  --text-muted: #5A728A;
+  --text-dim: #3D5470;
 }
 
 * { box-sizing: border-box; }
 
 body {
   background: var(--background);
+  background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0,150,214,0.08) 0%, transparent 60%);
   color: var(--foreground);
   font-family: 'Inter', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -27,7 +30,7 @@ body {
 /* Scrollbar */
 ::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #1A2744; border-radius: 10px; }
+::-webkit-scrollbar-thumb { background: #1E2F50; border-radius: 10px; }
 ::-webkit-scrollbar-thumb:hover { background: #0096D6; }
 
 /* Gradient text */
@@ -47,23 +50,26 @@ body {
 
 /* Glassmorphism card */
 .glass-card {
-  background: rgba(13, 21, 38, 0.7);
+  background: rgba(14, 24, 46, 0.85);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(0, 150, 214, 0.12);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03) inset,
-              0 20px 40px -10px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(0, 150, 214, 0.18);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.04) inset,
+    0 20px 40px -10px rgba(0, 0, 0, 0.55),
+    0 1px 0 rgba(255,255,255,0.05) inset;
 }
 
 .glass-card-hover {
   transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .glass-card-hover:hover {
-  background: rgba(18, 30, 56, 0.85);
-  border-color: rgba(0, 150, 214, 0.4);
-  box-shadow: 0 0 0 1px rgba(0, 150, 214, 0.15) inset,
-              0 0 40px rgba(0, 150, 214, 0.12),
-              0 20px 60px -15px rgba(0, 0, 0, 0.7);
+  background: rgba(20, 32, 60, 0.92);
+  border-color: rgba(0, 150, 214, 0.45);
+  box-shadow:
+    0 0 0 1px rgba(0, 150, 214, 0.18) inset,
+    0 0 50px rgba(0, 150, 214, 0.14),
+    0 20px 60px -15px rgba(0, 0, 0, 0.75);
   transform: translateY(-3px);
 }
 
@@ -83,17 +89,17 @@ body {
   box-shadow: 0 0 20px rgba(0, 200, 255, 0.4), 0 0 60px rgba(0, 200, 255, 0.1);
 }
 
-/* Grid background */
+/* Grid background — visible lines */
 .grid-bg {
   background-image:
-    linear-gradient(rgba(0, 150, 214, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 150, 214, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(0, 150, 214, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 150, 214, 0.07) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
 /* Dot grid */
 .dot-grid {
-  background-image: radial-gradient(circle, rgba(0, 150, 214, 0.15) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(0, 150, 214, 0.25) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -113,7 +119,7 @@ body {
   100% { background-position: 400% 0; }
 }
 .shimmer-bg {
-  background: linear-gradient(90deg, #0D1526 25%, #162038 50%, #0D1526 75%);
+  background: linear-gradient(90deg, #0F1A2E 25%, #1A2840 50%, #0F1A2E 75%);
   background-size: 400% 100%;
   animation: shimmer 2.5s ease-in-out infinite;
 }
@@ -137,8 +143,8 @@ body {
 
 /* HP Badge */
 .hp-badge {
-  background: linear-gradient(135deg, rgba(0, 150, 214, 0.15), rgba(0, 200, 255, 0.1));
-  border: 1px solid rgba(0, 150, 214, 0.3);
+  background: linear-gradient(135deg, rgba(0, 150, 214, 0.18), rgba(0, 200, 255, 0.12));
+  border: 1px solid rgba(0, 150, 214, 0.35);
   backdrop-filter: blur(10px);
 }
 
@@ -151,7 +157,7 @@ body {
 /* Gradient border */
 .gradient-border {
   position: relative;
-  background: #0D1526;
+  background: var(--surface);
   border-radius: 12px;
 }
 .gradient-border::before {

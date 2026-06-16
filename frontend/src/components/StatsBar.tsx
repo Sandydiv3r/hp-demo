@@ -34,11 +34,11 @@ export default function StatsBar() {
   }, []);
 
   if (!stats) return (
-    <div className="border-y border-[#1A2744] bg-[#080E1C]/60 backdrop-blur-sm">
+    <div className="border-y border-[#1E2F50] bg-[#0A1220]/70 backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center overflow-x-auto">
           {Array.from({ length: 5 }).map((_, i) => (
-            <div key={i} className="flex items-center gap-3 px-5 py-3 border-r border-[#1A2744] last:border-r-0 flex-shrink-0">
+            <div key={i} className="flex items-center gap-3 px-5 py-3 border-r border-[#1E2F50] last:border-r-0 flex-shrink-0">
               <div className="w-1.5 h-1.5 rounded-full bg-[#1A2744]" />
               <div>
                 <div className="h-2.5 w-16 shimmer-bg rounded mb-1" />
@@ -60,7 +60,7 @@ export default function StatsBar() {
   ];
 
   return (
-    <div className="border-y border-[#1A2744] bg-[#080E1C]/60 backdrop-blur-sm">
+    <div className="border-y border-[#1E2F50] bg-[#0A1220]/70 backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center overflow-x-auto">
           {items.map((item, i) => (
@@ -69,14 +69,14 @@ export default function StatsBar() {
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.08, duration: 0.4 }}
-              className="flex items-center gap-3 px-5 py-3.5 border-r border-[#1A2744] last:border-r-0 flex-shrink-0 group cursor-default"
+              className="flex items-center gap-3 px-5 py-3.5 border-r border-[#1E2F50] last:border-r-0 flex-shrink-0 group cursor-default"
             >
               <div
                 className="w-2 h-2 rounded-full flex-shrink-0 transition-all duration-300 group-hover:scale-125"
                 style={{ background: item.color, boxShadow: `0 0 6px ${item.glow}` }}
               />
               <div>
-                <p className="text-[10px] text-[#2A3B5A] uppercase tracking-wider">{item.label}</p>
+                <p className="text-[10px] text-[#5A728A] uppercase tracking-wider">{item.label}</p>
                 <p className="text-base font-bold leading-tight" style={{ color: item.color }}>
                   <AnimatedNumber value={item.value} />
                 </p>
