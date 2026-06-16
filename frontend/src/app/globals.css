@@ -204,6 +204,39 @@ body {
 }
 .orbit { animation: orbit 20s linear infinite; }
 
+/* Hero blob animations */
+@keyframes blobFloat1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(60px, -80px) scale(1.12); }
+  75% { transform: translate(-40px, 50px) scale(0.88); }
+}
+@keyframes blobFloat2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-70px, 40px) scale(1.18); }
+  66% { transform: translate(50px, -60px) scale(0.82); }
+}
+@keyframes blobFloat3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, 60px) scale(1.1); }
+}
+@keyframes blobFloat4 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40% { transform: translate(-30px, -50px) scale(1.08); }
+}
+.blob-1 { animation: blobFloat1 16s ease-in-out infinite; }
+.blob-2 { animation: blobFloat2 20s ease-in-out infinite; }
+.blob-3 { animation: blobFloat3 13s ease-in-out infinite; }
+.blob-4 { animation: blobFloat4 22s ease-in-out infinite; }
+
+/* Horizontal scan beam */
+@keyframes scanH {
+  0% { transform: translateX(-100%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(200%); opacity: 0; }
+}
+.scan-h { animation: scanH 6s ease-in-out infinite; }
+
 /* Type cursor */
 @keyframes blink {
   0%, 100% { opacity: 1; }
