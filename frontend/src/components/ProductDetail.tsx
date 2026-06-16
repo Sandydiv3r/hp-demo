@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Zap, ChevronRight, GitBranch, Download, Copy, Check, Package } from 'lucide-react';
+import { ArrowLeft, Zap, ChevronRight, GitBranch, Download, Copy, Check, Package, Share2, Home } from 'lucide-react';
 import { api } from '@/lib/api';
 import type { Product } from '@/types';
 import { lifecycleBadgeClass, lifecycleDotColor, categoryIcon } from '@/lib/utils';
@@ -53,14 +53,27 @@ export default function ProductDetail({ sku }: { sku: string }) {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      {/* Back */}
-      <motion.button
-        initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }}
-        onClick={() => router.back()}
-        className="flex items-center gap-2 text-[#4A5B7A] hover:text-[#E8EDF5] mb-6 text-sm transition-colors"
-      >
-        <ArrowLeft size={16} /> Back
-      </motion.button>
+      {/* Breadcrumb */}
+      <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} className="flex items-center gap-2 text-xs text-[#3A5070] mb-6 flex-wrap">
+        <Link href="/" className="flex items-center gap-1 hover:text-[#E8EDF5] transition-colors"><Home size={12} /> Products</Link>
+        <ChevronRight size={10} className="text-[#1A2744]" />
+        <span className="text-[#4A5B7A]">{product?.series ?? 'Product'}</span>
+        <ChevronRight size={10} className="text-[#1A2744]" />
+        <span className="text-[#E8EDF5] truncate max-w-[180px]">{product?.name ?? sku}</span>
+        <div className="ml-auto flex items-center gap-2">
+          <button onClick={() => router.back()} className="flex items-center gap-1 text-[#3A5070] hover:text-[#E8EDF5] transition-colors">
+            <ArrowLeft size={12} /> Back
+          </button>
+          <button
+            onClick={() => { navigator.clipboard.writeText(window.location.href); copy(window.location.href, 'share'); }}
+            className="flex items-center gap-1 text-[#3A5070] hover:text-[#0096D6] transition-colors"
+            title="Copy link"
+          >
+            {copied === 'share' ? <Check size={12} className="text-emerald-400" /> : <Share2 size={12} />}
+            {copied === 'share' ? 'Copied!' : 'Share'}
+          </button>
+        </div>
+      </motion.div>
 
       {/* Header card */}
       <motion.div

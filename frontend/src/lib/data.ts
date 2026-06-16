@@ -86,6 +86,48 @@ export function getStats() {
   };
 }
 
+export function getGenerations() {
+  const pub = products.filter(p => p.is_published);
+
+  // Build chains: walk from roots (no predecessor) and follow successor links
+  const visited = new Set<number>();
+
+  function buildChain(p: Product): object {
+    visited.add(p.id);
+    const successor = p.successor_id ? pub.find(x => x.id === p.successor_id) : null;
+    return {
+      id: p.id, name: p.name, sku: p.sku, series: p.series, category: p.category,
+      release_year: p.release_year, lifecycle_status: p.lifecycle_status, is_ai_pc: p.is_ai_pc,
+      generation_tier: p.generation_tier,
+      successor: successor && !visited.has(successor.id) ? buildChain(successor) : null,
+    };
+  }
+
+  // Family groups with display names and colour
+  const families = [
+    { key: 'omnibook-ultra',   label: 'OmniBook Ultra',   color: '#0096D6', rootSkus: ['SPECTRE-14-2022'] },
+    { key: 'omnibook-x',       label: 'OmniBook X',        color: '#00C8FF', rootSkus: ['OB-X-14-SXE-2024','OB-X-14-SXP-2024','OB-X-FLIP-14-2024'] },
+    { key: 'omnibook-7',       label: 'OmniBook 7',        color: '#7B61FF', rootSkus: ['ENVY-14-2023','ENVY-16-2023'] },
+    { key: 'omnibook-5',       label: 'OmniBook 5',        color: '#A78BFA', rootSkus: ['PAV-14-2023','PAV-15-2023','PAV-PLUS-14-2023','PAV-PLUS-16-2023'] },
+    { key: 'omnibook-3',       label: 'OmniBook 3',        color: '#6EE7B7', rootSkus: ['OB3-14-2025','OB3-15-2025'] },
+    { key: 'elitebook-ultra',  label: 'EliteBook Ultra',   color: '#F59E0B', rootSkus: ['DRAGONFLY-G3-2022'] },
+    { key: 'elitebook-840',    label: 'EliteBook 840',     color: '#EF4444', rootSkus: ['EB-840-G9-2022'] },
+    { key: 'elitebook-640',    label: 'EliteBook 640',     color: '#F97316', rootSkus: ['EB-640-G10-2023'] },
+    { key: 'probook-440',      label: 'ProBook 440',       color: '#10B981', rootSkus: ['PB-440-G10-2023'] },
+    { key: 'omen',             label: 'Omen Gaming',       color: '#DC2626', rootSkus: ['OMEN-16-2024-RTX4070','OMEN-17-2024','OMEN-TRX-14-2024'] },
+    { key: 'zbook',            label: 'ZBook Workstation', color: '#8B5CF6', rootSkus: ['ZB-STUDIO-16-G11','ZB-FIREFLY-14-G11','ZB-FURY-16-G11'] },
+  ];
+
+  return families.map(fam => {
+    visited.clear();
+    const chains = fam.rootSkus
+      .map(sku => pub.find(p => p.sku === sku))
+      .filter(Boolean)
+      .map(p => buildChain(p as Product));
+    return { ...fam, chains };
+  });
+}
+
 export function analyzeFleet(identifiers: string[]) {
   const results = identifiers.map(id => {
     const trimmed = id.trim();

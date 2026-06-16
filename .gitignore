@@ -2,8 +2,9 @@ node_modules/
 .next/
 *.env.local
 backend/.env
-data/
+/data/
 *.db
+!frontend/src/data/
 dist/
 .DS_Store
 .vercel/
